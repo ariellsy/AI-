@@ -1,0 +1,7 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {validate} from '../api/applications.js';import {sameOrigin,cookies} from '../lib/server.js';
+const valid=()=>({id:crypto.randomUUID(),name:'테스트 신청',phone:'010-0000-0000',email:'test@example.com',interests:'업무 자동화',privacy_consent:true,marketing_consent:false});
+test('valid application and optional email',()=>{assert.equal(validate(valid()).name,'테스트 신청');assert.equal(validate({...valid(),email:''}).email,null);});
+test('reject missing consent, invalid fields, bots and oversized input',()=>{for(const change of [{privacy_consent:false},{name:''},{phone:'--------'},{email:'bad'},{interests:'a'.repeat(101)},{name:'a'.repeat(81)},{website:'spam'},{id:'wrong'}])assert.equal(validate({...valid(),...change}),null);});
+test('do not forward caller status or retention fields',()=>{const row=validate({...valid(),status:'completed',created_at:'2000-01-01',expires_at:'2100-01-01'});assert.equal(row.status,undefined);assert.equal(row.expires_at,undefined);});
+test('same origin required for mutations',()=>{assert.equal(sameOrigin({headers:{origin:'https://app.example.com',host:'app.example.com'}}),true);assert.equal(sameOrigin({headers:{origin:'https://evil.example.com',host:'app.example.com'}}),false);assert.equal(sameOrigin({headers:{host:'app.example.com'}}),false);});
+test('cookies parse whitespace',()=>{assert.deepEqual(cookies({headers:{cookie:'agit_access=hello; agit_refresh=world'}}),{agit_access:'hello',agit_refresh:'world'});});

@@ -1,0 +1,1 @@
+{"name":"ai-agit-membership","version":"1.0.0","private":true,"type":"module","scripts":{"start":"node scripts/dev.mjs","test":"node --test"},"engines":{"node":">=22"}}
