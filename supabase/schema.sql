@@ -2,6 +2,7 @@ create schema if not exists private;
 create table private.membership_admin_settings (email text primary key);
 alter table private.membership_admin_settings enable row level security;
 revoke all on private.membership_admin_settings from public,anon,authenticated;
+create policy deny_direct_access on private.membership_admin_settings as restrictive for all to anon,authenticated using(false) with check(false);
 create table public.membership_applications (
  id uuid primary key default gen_random_uuid(),
  created_at timestamptz not null default now(),

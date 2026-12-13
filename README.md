@@ -30,3 +30,9 @@ Framework preset: Other. 환경 변수: `SUPABASE_URL`, `SUPABASE_PUBLISHABLE_KE
 
 ## 관리자 PWA
 관리자 페이지에서 앱 설치 안내를 이용합니다. Android Chrome의 앱 설치 또는 iPhone Safari의 공유 → 홈 화면에 추가를 지원합니다. HTTPS 배포가 필요합니다. 설치 후에도 최초 관리자 계정 생성 및 로그인은 필요합니다. 서비스 워커는 오프라인 안내 화면만 저장하며 신청자 정보, API, 관리자 문서와 로그인 응답을 캐시하지 않습니다. 오프라인에서는 신청 내역을 볼 수 없습니다.
+
+## 배포 주소
+- 신청 페이지: https://ai-agit-membership.vercel.app/
+- 관리자 앱: https://ai-agit-membership.vercel.app/admin
+
+현재 소스 파일로 Vercel API 배포를 완료했습니다. GitHub 자동 배포 연결은 Vercel 계정에 GitHub Login Connection을 추가한 후 프로젝트의 Git 설정에서 저장소를 연결해야 합니다.
